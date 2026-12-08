@@ -1,5 +1,10 @@
 # Changelog
 
+## 2026-12-08 — stale issuer contacts removed
+
+- Where the newer source names a different issuer for a BIN and gives no phone or website, the merge used to keep the older source's contact details, which belong to the previous issuer. Those are now left blank: 32,224 phone numbers and 31,396 websites across 34,732 rows.
+- No issuer, scheme, type, level or country changed.
+
 ## 2026-12-08 — corrections file
 
 - Added `corrections.csv` and taught `merge.py` to apply it after the merge.

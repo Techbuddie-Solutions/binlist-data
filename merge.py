@@ -7,11 +7,13 @@ Sources (both CC-BY-4.0):
 
 Rule per field, for a BIN present in both:
   * both non-blank and different  -> take the newer source, log a conflict
-  * one blank                     -> take the other
+  * one blank                     -> take the other, except phone/website when the issuer changed:
+                                     the old contact details belong to the previous issuer, so they are dropped
   * agree                         -> keep
 Output: out/bins.csv, out/conflicts.csv, out/summary.json
 """
-import csv, json, re, sys, collections, datetime
+import csv, json, re, sys, collections, datetime, difflib
+import os
 SEEN = {"iannuttall": "2020-12-24", "venelinkochev": "2025-02-11"}
 FUNDING = {"CREDIT", "DEBIT", "CHARGE CARD"}
 OUT_COLS = ["bin", "brand", "type", "category", "issuer", "issuer_phone", "issuer_url", "alpha_2", "alpha_3", "country", "source", "seen"]
@@ -25,6 +27,11 @@ def norm_type(t):
 
 def norm_key(s):
     return re.sub(r"[^A-Z0-9]", "", clean(s).upper())
+
+def same_issuer(a, b):
+    """True when two issuer names are the same institution written differently (CHASE BANK USA / JPMORGAN CHASE BANK N.A.)."""
+    a, b = norm_key(a), norm_key(b)
+    return a == b or a[:6] == b[:6] or a in b or b in a or difflib.SequenceMatcher(None, a, b).ratio() >= 0.6
 
 def load_ia(path):
     d = {}
@@ -51,7 +58,7 @@ def load_vk(path):
 OUT = sys.argv[1] if len(sys.argv) > 1 else "out"
 
 def main():
-    import os; os.makedirs(OUT, exist_ok=True)
+    os.makedirs(OUT, exist_ok=True)
     ia, vk = load_ia("src/iannuttall.csv"), load_vk("src/venelinkochev.csv")
     fields = ["brand", "type", "category", "issuer", "issuer_phone", "issuer_url", "alpha_2", "alpha_3", "country"]
     out, conflicts = [], []
@@ -60,8 +67,12 @@ def main():
         o, v = ia.get(b), vk.get(b)
         if o and v:
             row = {}; changed = False
+            # the range moved to a different institution: the older source's phone and website belong to the previous issuer
+            moved = bool(o["issuer"] and v["issuer"]) and not same_issuer(o["issuer"], v["issuer"])
             for k in fields:
                 a, c = o[k], v[k]
+                if moved and k in ("issuer_phone", "issuer_url") and not c:
+                    row[k] = ""; stats["dropped_stale_" + k] += bool(a); continue
                 if a and c and norm_key(a) != norm_key(c):
                     row[k] = c; changed = True
                     if k in ("brand", "type", "category", "issuer", "alpha_2"):

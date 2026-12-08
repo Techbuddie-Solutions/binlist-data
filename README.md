@@ -33,7 +33,7 @@ An open dataset of card **BIN/IIN ranges** — the first six digits of a payment
 - **[iannuttall/binlist-data](https://github.com/iannuttall/binlist-data)** by Ian Nuttall, CC BY 4.0. Last updated 24 December 2020; the repository is archived.
 - **[venelinkochev/bin-list-data](https://github.com/venelinkochev/bin-list-data)** by Venelin Kochev, CC BY 4.0. Last updated 11 February 2025.
 
-Where the two sources disagree on a field, the merge takes the **newer** source and records the disagreement in `conflicts.csv`. Where one source is blank, the other fills it. Nothing is invented.
+Where the two sources disagree on a field, the merge takes the **newer** source and records the disagreement in `conflicts.csv`. Where one source is blank, the other fills it, with one exception: when the issuer changed, the older source's phone and website are dropped rather than attached to the new issuer. Nothing is invented.
 
 ## Accuracy
 

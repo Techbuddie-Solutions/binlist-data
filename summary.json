@@ -5,6 +5,8 @@
   "conflict_issuer": 101752,
   "conflict_type": 34440,
   "corrections": 1,
+  "dropped_stale_issuer_phone": 32224,
+  "dropped_stale_issuer_url": 31396,
   "filled_alpha_2": 25762,
   "filled_alpha_3": 25733,
   "filled_category": 74886,
