@@ -2,6 +2,8 @@
 
 An open dataset of card **BIN/IIN ranges** — the first six digits of a payment card number — with the issuing bank, card scheme, funding type, product level and issuing country for each range. It powers [binlist.io](https://binlist.io/), a free card-issuer verification tool for merchants, risk teams and payment developers.
 
+**[About the dataset](https://binlist.io/data/)** · **[State of BIN data: statistics report](https://binlist.io/data/state-of-bin-data/)** · **[Changelog](https://binlist.io/changelog/)**
+
 **Licence: CC BY 4.0.** This dataset is a merge of two CC BY 4.0 sources, both credited below. Use it freely with attribution.
 
 ## Files
@@ -18,7 +20,7 @@ An open dataset of card **BIN/IIN ranges** — the first six digits of a payment
 
 | Column | Meaning |
 |---|---|
-| `bin` | The BIN/IIN, 6 digits (a small number of legacy 5-digit ranges are retained). |
+| `bin` | The BIN/IIN. Six digits for almost every row; 3,548 eight-digit rows (Danish Dankort ranges) and 7 legacy five-digit rows are retained. Read it as text. |
 | `brand` | Card scheme: VISA, MASTERCARD, AMERICAN EXPRESS, DISCOVER, JCB, DINERS CLUB, UNIONPAY, PRIVATE LABEL, … |
 | `type` | Funding type: CREDIT, DEBIT, CHARGE CARD, or blank when not on file. |
 | `category` | Issuer product tier (CLASSIC, PLATINUM, BUSINESS, PREPAID, …) or blank. |
@@ -37,13 +39,13 @@ Where the two sources disagree on a field, the merge takes the **newer** source 
 
 ## Accuracy
 
-This is aggregated public data. It is not licensed from any card network and it is not exhaustive: BIN ranges are reassigned, banks merge and rebrand, and eight-digit BINs are not covered by any open source. Do not rely on it as the sole basis for a payment, fraud or compliance decision. See the [disclaimers](https://binlist.io/pages/disclaimers/).
+This is aggregated public data. It is not licensed from any card network and it is not exhaustive: BIN ranges are reassigned, banks merge and rebrand, and the card networks' eight-digit BIN tables are not published by any open source, so nearly every row here is six-digit. Do not rely on it as the sole basis for a payment, fraud or compliance decision. See the [disclaimers](https://binlist.io/pages/disclaimers/).
 
 ## Corrections
 
 Open an issue using the **Correction** template with the BIN and what you believe is right. A correction is accepted when it can be checked against a public source (the issuer's own site, a card network document) or comes from the issuing institution. Accepted corrections are added to `corrections.csv` with the evidence and become rows with `source = correction`. Reports we cannot yet verify stay open.
 
-The dataset holds six-digit BINs. A report about an eight-digit BIN is checked against its six-digit record.
+Nearly all rows are six-digit BINs. A report about an eight-digit BIN is checked against its six-digit record.
 
 ## Updates
 
