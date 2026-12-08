@@ -79,6 +79,20 @@ def main():
             row = dict(o, bin=b, source="iannuttall", seen=SEEN["iannuttall"]); stats["only_iannuttall"] += 1
         # country name consistency: if alpha_2 is set but the name is blank, leave blank (importer maps by alpha_2)
         out.append(row)
+    # corrections.csv: verified fixes, applied last. A blank cell leaves the merged value alone.
+    by_bin = {r["bin"]: r for r in out}
+    if os.path.exists("corrections.csv"):
+        with open("corrections.csv", newline="", encoding="utf-8") as f:
+            for c in csv.DictReader(f):
+                b = clean(c["bin"])
+                if not b.isdigit() or not clean(c["verified"]): continue
+                row = by_bin.get(b)
+                if row is None:
+                    row = {k: "" for k in fields}; row["bin"] = b; out.append(row); by_bin[b] = row; stats["correction_new"] += 1
+                for k in fields:
+                    if clean(c.get(k)): row[k] = clean(c[k]) if k in ("issuer_phone", "issuer_url") else clean(c[k]).upper()
+                row["source"], row["seen"] = "correction", clean(c["verified"]); stats["corrections"] += 1
+        out.sort(key=lambda r: (len(r["bin"]), r["bin"]))
     with open(OUT + "/bins.csv", "w", newline="", encoding="utf-8") as f:
         w = csv.DictWriter(f, fieldnames=OUT_COLS, extrasaction="ignore"); w.writeheader(); w.writerows(out)
     with open(OUT + "/conflicts.csv", "w", newline="", encoding="utf-8") as f:
@@ -86,7 +100,12 @@ def main():
     summary = dict(sorted(stats.items()))
     summary.update({"total": len(out), "input_iannuttall": len(ia), "input_venelinkochev": len(vk),
                     "short_bins_lt6": sum(1 for r in out if len(r["bin"]) < 6), "no_issuer": sum(1 for r in out if not r["issuer"]),
-                    "no_country": sum(1 for r in out if not r["alpha_2"]), "generated": datetime.date.today().isoformat()})
+                    "no_country": sum(1 for r in out if not r["alpha_2"])})
+    # keep the previous "generated" date when nothing changed, so a no-op run produces no diff
+    try: prev = json.load(open(OUT + "/summary.json"))
+    except Exception: prev = {}
+    same = {k: v for k, v in prev.items() if k != "generated"} == summary
+    summary["generated"] = prev.get("generated") if same and prev.get("generated") else datetime.date.today().isoformat()
     json.dump(summary, open(OUT + "/summary.json", "w"), indent=2)
     print(json.dumps(summary, indent=2))
 

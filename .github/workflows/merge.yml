@@ -5,7 +5,6 @@ on:
   workflow_dispatch:
 permissions:
   contents: write
-  pull-requests: write
 jobs:
   merge:
     runs-on: ubuntu-latest
@@ -14,15 +13,21 @@ jobs:
       - name: Fetch upstream sources
         run: |
           mkdir -p src
-          curl -sL https://raw.githubusercontent.com/iannuttall/binlist-data/master/binlist-data.csv -o src/iannuttall.csv
-          curl -sL https://raw.githubusercontent.com/venelinkochev/bin-list-data/master/bin-list-data.csv -o src/venelinkochev.csv
-      - name: Merge
-        run: python3 merge.py . && rm -rf src
-      - name: Open a pull request if anything changed
-        uses: peter-evans/create-pull-request@v6
-        with:
-          commit-message: "Monthly upstream merge"
-          title: "Monthly upstream merge"
-          body: "Automated re-run of merge.py against the upstream sources. Review summary.json and conflicts.csv before merging."
-          branch: automated/upstream-merge
-          delete-branch: true
+          curl -fsSL https://raw.githubusercontent.com/iannuttall/binlist-data/master/binlist-data.csv -o src/iannuttall.csv
+          curl -fsSL https://raw.githubusercontent.com/venelinkochev/bin-list-data/master/bin-list-data.csv -o src/venelinkochev.csv
+      - name: Merge (upstream sources, then corrections.csv)
+        run: |
+          before=$(($(wc -l < bins.csv) - 1))
+          python3 merge.py . && rm -rf src
+          after=$(($(wc -l < bins.csv) - 1))
+          echo "rows before=$before after=$after"
+          # refuse to publish a merge that loses more than 1% of the rows (a truncated or broken upstream file)
+          if [ "$after" -lt $((before * 99 / 100)) ]; then echo "::error::row count fell from $before to $after"; exit 1; fi
+      - name: Commit if the dataset changed
+        run: |
+          if git diff --quiet -- bins.csv; then echo "No change to bins.csv"; git checkout -- .; exit 0; fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add bins.csv conflicts.csv summary.json
+          git commit -m "Monthly upstream merge"
+          git push

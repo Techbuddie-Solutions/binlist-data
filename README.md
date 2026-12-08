@@ -11,6 +11,7 @@ An open dataset of card **BIN/IIN ranges** — the first six digits of a payment
 | `bins.csv` | The dataset. One row per BIN. |
 | `conflicts.csv` | Every field where the two sources disagreed, and which value was chosen. |
 | `summary.json` | Counts from the last merge. |
+| `corrections.csv` | Verified corrections, each with the date it was verified and the evidence. Applied on top of the merge. |
 | `merge.py` | The merge script. Deterministic; re-run it to reproduce `bins.csv`. |
 
 ## Columns
@@ -25,7 +26,7 @@ An open dataset of card **BIN/IIN ranges** — the first six digits of a payment
 | `issuer_phone`, `issuer_url` | The issuer's public contact details where recorded. |
 | `alpha_2`, `alpha_3`, `country` | Issuing country, ISO 3166. |
 | `source` | Provenance: `iannuttall`, `venelinkochev`, `merged` (present in both), or `correction`. |
-| `seen` | The date the record was last confirmed by its source. |
+| `seen` | The date the record was last confirmed by its source. For a `correction` row, the date we verified it. |
 
 ## Sources and attribution
 
@@ -40,10 +41,12 @@ This is aggregated public data. It is not licensed from any card network and it 
 
 ## Corrections
 
-Open an issue using the **Correction** template with the BIN and what you believe is right. Corrections from issuing institutions are actioned first and become rows with `source = correction`.
+Open an issue using the **Correction** template with the BIN and what you believe is right. A correction is accepted when it can be checked against a public source (the issuer's own site, a card network document) or comes from the issuing institution. Accepted corrections are added to `corrections.csv` with the evidence and become rows with `source = correction`. Reports we cannot yet verify stay open.
+
+The dataset holds six-digit BINs. A report about an eight-digit BIN is checked against its six-digit record.
 
 ## Updates
 
-A scheduled workflow re-runs the merge against the upstream sources monthly and opens a pull request with the diff.
+A scheduled workflow re-runs the merge against the upstream sources on the 1st of each month, re-applies `corrections.csv`, and commits the result when `bins.csv` changes. Neither upstream source has published since February 2025, so most records carry that date or December 2020 in `seen`; treat `seen` as the age of each record.
 
 Maintained by Techbuddie Solutions · [binlist.io](https://binlist.io/) · info@techbuddie.org

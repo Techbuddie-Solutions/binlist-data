@@ -1,5 +1,11 @@
 # Changelog
 
+## 2026-12-08 — corrections file
+
+- Added `corrections.csv` and taught `merge.py` to apply it after the merge.
+- 223300 is now Bank of China, Mastercard debit, China (was blank), verified against the bank's own product page. Issue #5.
+- The monthly workflow now commits directly when `bins.csv` changes; it had been failing since October because Actions could not open a pull request.
+
 ## 2026-09-03 — first merged release
 
 - Merged iannuttall/binlist-data (343,063 BINs, Dec 2020, archived) with venelinkochev/bin-list-data (374,788 BINs, Feb 2025).

@@ -5,12 +5,12 @@ title: "Correction for BIN "
 labels: correction
 ---
 
-**BIN (first 6 digits):**
+**BIN (first 6 or 8 digits, never a full card number):**
 
 **What the dataset says now:**
 
 **What is correct:**
 
-**How you know** (issuer statement, card in hand, acquirer data, public source):
+**How you know** (a public link is best: issuer page, card network document):
 
 **Are you the issuing institution?** yes / no
