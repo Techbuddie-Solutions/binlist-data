@@ -1,5 +1,11 @@
 # Changelog
 
+## 2026-12-21 — correction: IIN 57979500
+
+- Added an eight-digit record for 57979500: registered to GHI-1Bank, United States, per an ISO Register of Card Issuer Identification Numbers extract dated 3 December 2026 supplied by the registrant with the registration authority's confirmation.
+- The record names the registered institution only. Scheme, type and level are blank because none is confirmed.
+- The six-digit record 579795 is unchanged. Total is now 458,052 rows.
+
 ## 2026-12-08 — stale issuer contacts removed
 
 - Where the newer source names a different issuer for a BIN and gives no phone or website, the merge used to keep the older source's contact details, which belong to the previous issuer. Those are now left blank: 32,224 phone numbers and 31,396 websites across 34,732 rows.

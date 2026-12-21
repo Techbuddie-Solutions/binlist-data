@@ -4,7 +4,8 @@
   "conflict_category": 73933,
   "conflict_issuer": 101752,
   "conflict_type": 34440,
-  "corrections": 1,
+  "correction_new": 1,
+  "corrections": 2,
   "dropped_stale_issuer_phone": 32224,
   "dropped_stale_issuer_url": 31396,
   "filled_alpha_2": 25762,
@@ -18,11 +19,11 @@
   "merged": 259800,
   "only_iannuttall": 83263,
   "only_venelinkochev": 114988,
-  "total": 458051,
+  "total": 458052,
   "input_iannuttall": 343063,
   "input_venelinkochev": 374788,
   "short_bins_lt6": 7,
   "no_issuer": 237411,
   "no_country": 126174,
-  "generated": "2026-12-08"
+  "generated": "2026-12-21"
 }

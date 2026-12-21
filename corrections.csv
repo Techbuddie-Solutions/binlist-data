@@ -1,2 +1,3 @@
 bin,brand,type,category,issuer,issuer_phone,issuer_url,alpha_2,alpha_3,country,verified,evidence,issue
 223300,MASTERCARD,DEBIT,STANDARD,BANK OF CHINA,95566,https://www.bankofchina.com,CN,CHN,CHINA,2026-12-08,https://www.boc.cn/bcservice/bc2/202609/t20260922_25693703.html,5
+57979500,,,,GHI-1BANK,,,US,USA,UNITED STATES,2026-12-21,"ISO Register of Card Issuer Identification Numbers extract dated 3 Dec 2026 (single IIN 57979500), supplied by the registrant together with the ISO 7812 Registration Authority confirmation email of the same date. Records the registered institution only; no card scheme is confirmed.",
